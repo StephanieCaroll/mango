@@ -9,7 +9,7 @@
 ![Angular](https://img.shields.io/badge/Angular-DD0031?style=for-the-badge&logo=angular&logoColor=white)
 ![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
 
-<img src="src/assets/logo.png" alt="Mango" width="200">
+<img src="https://api.microlink.io/?url=https://https://mango-ochre.vercel.app//&screenshot=true&waitFor=300000&meta=false&embed=screenshot.url" width="1200" alt="Demonstração do Mango">
 
 > **O Mango** é uma aplicação para conhecer frutas e analisar o estado delas por foto, desenvolvida com **Angular 22** (Standalone Components), **Ionic 9** e **Firebase**.
 
