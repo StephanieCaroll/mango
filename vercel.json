@@ -1,0 +1,5 @@
+{
+  "buildCommand": "printf '%s' \"$ENVIRONMENT_TS\" > src/environments/environment.ts && cp src/environments/environment.ts src/environments/environment.prod.ts && npm run build",
+  "outputDirectory": "www",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}
