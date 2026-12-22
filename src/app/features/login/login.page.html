@@ -1,0 +1,13 @@
+<ion-content class="login-content"><main class="login-shell">
+    <div class="brand">mango</div>
+    <h1>{{ signup() ? 'Crie sua conta' : 'Que fruta tem hoje?' }}</h1><p class="login-description">{{ signup() ? 'Comece a descobrir os benefícios de cada fruta.' : 'Descubra, aprenda e cuide melhor da sua alimentação.' }}</p>
+    @if (signup()) { <ion-input fill="outline" label="Nome" labelPlacement="floating" [(ngModel)]="name"></ion-input> }
+    <ion-input fill="outline" type="email" label="E-mail" labelPlacement="floating" [(ngModel)]="email"></ion-input>
+    <ion-input fill="outline" type="password" label="Senha" labelPlacement="floating" [(ngModel)]="password"><ion-input-password-toggle slot="end" color="dark"></ion-input-password-toggle></ion-input>
+    <p role="status">{{ msg() }}</p>
+    @if (busy()) { <ion-spinner></ion-spinner> }
+    <ion-button expand="block" [disabled]="busy()" (click)="submit()">{{ signup() ? 'Cadastrar' : 'Entrar' }}</ion-button>
+    <ion-button expand="block" fill="outline" [disabled]="busy()" (click)="google()">Continuar com Google</ion-button>
+    @if (!signup()) { <ion-button fill="clear" (click)="reset()">Esqueci minha senha</ion-button> }
+    <ion-button fill="clear" (click)="signup.set(!signup()); msg.set('')">{{ signup() ? 'Já tenho conta' : 'Criar uma conta' }}</ion-button>
+  </main></ion-content>

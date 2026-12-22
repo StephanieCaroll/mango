@@ -1,0 +1,19 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /users/{uid}/contestations/{id} {
+      function owner() { return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified; }
+      allow read, delete: if owner();
+      allow create: if owner() && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(['original','correct','comment','createdAt'])
+        && request.resource.data.correct is string && request.resource.data.correct.size() <= 40
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 200;
+    }
+    match /users/{uid}/analyses/{id} {
+      function owner() { return request.auth != null && request.auth.uid == uid && request.auth.token.email_verified; }
+      allow read, delete: if owner();
+      allow create: if owner() && request.resource.data.createdAt == request.time
+        && request.resource.data.keys().hasOnly(['ehFruta','fruta','estado','motivo','consumo','conservacao','duracao','receita','confianca','createdAt']);
+    }
+  }
+}

@@ -1,0 +1,9 @@
+.login-content{--background:radial-gradient(circle at 100% 0,#ffe3a3 0,transparent 42%),radial-gradient(circle at 0 100%,#ffd3df 0,transparent 40%),#f6f8f1}
+.login-shell{max-width:420px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:28px 22px;color:#132319;text-align:center}
+.brand{position:relative;overflow:hidden;flex:none;background:#103d2b;color:#fff;border-radius:200px 200px 32px 32px;padding:80px 0 34px;margin-bottom:14px;font:800 clamp(58px,19vw,80px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.055em;box-shadow:0 24px 40px -24px #103d2bcc}
+.brand::before{content:'';position:absolute;width:54px;height:60px;left:calc(50% - 27px);top:20px;border-radius:55% 45% 52% 48%/60% 55% 45% 40%;background:linear-gradient(150deg,#ffb21c 40%,#e83f6f);transform:rotate(28deg)}
+h1{font-size:30px;font-weight:800;margin:0;color:#103d2b;text-wrap:balance}
+p{margin:0;line-height:1.5;color:#4f5f54}
+p[role=status]:empty{display:none}
+ion-input{--background:#fff;--border-radius:16px;--border-color:#d6ddcd;--color:#132319;--highlight-color-focused:#103d2b;text-align:left;min-height:56px}
+ion-button{--background:#fff;--background-hover:#e8efe2;--background-activated:#dfe8d8;--background-focused:#e8efe2;--color:#132319;--border-color:#d6ddcd;--border-style:solid;--border-width:2px;--border-radius:16px;--box-shadow:0 8px 20px -14px #103d2b80;min-height:52px;margin:0;flex:none;font-weight:700}

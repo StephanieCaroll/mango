@@ -1,0 +1,14 @@
+node_modules/
+www/
+.angular/
+android/
+*.log
+.env*
+serviceAccount*.json
+*firebase-adminsdk*.json
+google-services.json
+*.jks
+*.keystore
+src/environments/environment.ts
+src/environments/environment.prod.ts
+.firebase/

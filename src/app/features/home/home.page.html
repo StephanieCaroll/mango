@@ -1,0 +1,127 @@
+<ion-content [fullscreen]="true" class="mango-content">
+  <div class="app-shell">
+    @if (view() === 'fruit' || tab() === 'inicio') {
+<header class="topbar">
+      <div class="topbar-copy">
+        @if (view() === 'fruit' && selectedFruit(); as f) {
+          <button class="back-button" (click)="backToHome()" aria-label="Voltar">Voltar</button>
+          <div><h1>{{ f.name }}</h1></div>
+        } @else {
+          
+          <h1>Olá, {{ name() }}</h1>
+        }
+      </div>
+      @if (view() !== 'fruit') {
+        <button class="avatar-button" (click)="go('/perfil')" aria-label="Abrir perfil">
+          <span class="initial">{{ name().charAt(0).toUpperCase() }}</span>
+        </button>
+      }
+    </header>
+}
+
+    <main class="page-content">
+      @if (view() === 'fruit' && selectedFruit(); as f) {
+        <section class="fruit-hero" [style.--fruit-color]="f.color">
+          <div class="fruit-hero-text"><h2>{{ f.family }}</h2><p>{{ f.description }}</p></div>
+        </section>
+        <section class="tip-card">
+          <div><strong>Dica para hoje</strong><p>{{ fruitTip() }}</p></div>
+        </section>
+        <section class="info-section">
+          <div class="section-heading"><div><h2>Benefícios em destaque</h2></div></div>
+          <div class="benefit-list">
+            @for (benefit of f.benefits; track benefit; let i = $index) {
+              <article class="benefit-item"><p>{{ benefit }}</p></article>
+            }
+          </div>
+        </section>
+        <section class="nutrition-card">
+          <div class="section-heading"><div><h2>Tabela nutricional</h2></div><span class="per-100">100 g</span></div>
+          <p class="nutrition-note">Valores aproximados para a parte comestível. Podem variar conforme a variedade e o grau de maturação.</p>
+          <div class="nutrition-table">
+            <div class="nutrition-row calories"><span>Energia</span><strong>{{ f.nutrients.kcal }} kcal</strong></div>
+            <div class="nutrition-row"><span>Carboidratos</span><strong>{{ f.nutrients.carbs }} g</strong></div>
+            <div class="nutrition-row"><span>Açúcares totais</span><strong>{{ f.nutrients.sugar }} g</strong></div>
+            <div class="nutrition-row"><span>Fibras alimentares</span><strong>{{ f.nutrients.fiber }} g</strong></div>
+            <div class="nutrition-row"><span>Proteínas</span><strong>{{ f.nutrients.protein }} g</strong></div>
+            <div class="nutrition-row"><span>Vitamina C</span><strong>{{ f.nutrients.vitaminC }} mg</strong></div>
+            <div class="nutrition-row"><span>Potássio</span><strong>{{ f.nutrients.potassium }} mg</strong></div>
+            <div class="nutrition-row"><span>Vitamina A</span><strong>{{ f.nutrients.vitaminA }} µg RAE</strong></div>
+          </div>
+          <p class="source-note">Referência informativa baseada em composições médias de alimentos. Não substitui avaliação nutricional individual.</p>
+        </section>
+        <section class="mediterranean-card">
+          <div><h2>Frutas e dieta mediterrânea</h2>
+          <p>A dieta mediterrânea valoriza frutas variadas, verduras, legumes, grãos integrais, azeite, leguminosas, castanhas e refeições compartilhadas. Não é uma dieta de uma fruta específica: é um padrão alimentar equilibrado e sustentável.</p></div>
+        </section>
+      } @else {
+        @if (tab() === 'inicio') {
+          <section class="analyzer-card">
+            <div class="analyzer-copy"><h2>Essa fruta já está no ponto?</h2><p>Tire uma foto para saber se dá para comer e como guardar.</p></div>
+            <ion-button expand="block" class="analyze-button" [disabled]="busy()" (click)="analyze()">
+              @if (busy()) { <ion-spinner name="crescent"></ion-spinner> } 
+              {{ busy() ? 'Analisando imagem...' : 'Fotografar fruta' }}
+            </ion-button>
+            @if (busy()) { <p class="loading-copy">Estamos observando a imagem. Isso pode levar alguns segundos.</p> }
+            @if (photo() && result()) { <img class="analysis-photo" [src]="photo()" alt="Fruta enviada para análise"> }
+            @if (result(); as r) {
+              <div class="analysis-result"><h3>{{ r.fruta }}, {{ r.estado }}</h3><p>{{ r.motivo }}</p><div class="result-grid"><div><small>Consumo</small><p>{{ r.consumo }}</p></div><div><small>Conservação</small><p>{{ r.conservacao }}</p></div><div><small>Duração estimada</small><p>{{ r.duracao }}</p></div><div><small>Confiança</small><p>{{ r.confianca }}</p></div></div>@if (r.receita) { <p><strong>Sugestão:</strong> {{ r.receita }}</p> }<small class="safety-note">Análise visual: não garante a segurança do alimento. Na dúvida, não consuma.</small></div>
+            }
+            @if (msg()) { <p class="status-message" role="status">{{ msg() }}</p> }
+            @if (!busy() && (result() || photo())) {
+              <app-contest [photo]="photo()" [result]="result()" (corrected)="result.set($event); msg.set('')"></app-contest>
+            }
+          </section>
+          <section class="catalog-section">
+            <div class="section-heading"><div><h2>Frutas de A a Z</h2></div><span class="count-pill">{{ fruitsList.length }} frutas</span></div>
+            <label class="search-box"><input type="search" placeholder="Buscar uma fruta..." [value]="search()" (input)="search.set($any($event.target).value)"></label>
+            <div class="fruit-grid">
+              @for (f of filteredFruits(); track f.name) {
+                @if ($index === 0 || filteredFruits()[$index - 1].name[0] !== f.name[0]) { <h3 class="letter">{{ f.name[0] }}</h3> }
+                <button class="fruit-card" (click)="selectFruit(f)" [style.--fruit-color]="f.color">
+                  <span class="fruit-card-name">{{ f.name }}</span><span class="kcal">{{ f.nutrients.kcal }} kcal</span>
+                </button>
+              } @empty { <div class="empty-state">Nenhuma fruta encontrada. Tente outro nome.</div> }
+            </div>
+          </section>
+          <section class="mediterranean-card home-mediterranean"><div><h2>Inspire-se na dieta mediterrânea</h2><p>Variedade de vegetais, frutas, azeite, grãos integrais e bons momentos à mesa. Descubra como esse padrão pode apoiar a saúde a longo prazo.</p></div></section>
+        }
+        @if (tab() === 'historico') {
+          <section class="page-intro"><h2>Histórico de análises</h2><p>Relembre as frutas que você fotografou e analisou.</p></section>
+          <label class="search-box"><input type="search" placeholder="Buscar no histórico..." [value]="historySearch()" (input)="historySearch.set($any($event.target).value)"></label>
+          <div class="history-list">
+            @for (h of filteredHistory(); track h.id) {
+              <article class="history-card"><div class="history-details"><strong>{{ h.fruta }}</strong><span>{{ h.estado }}</span><small>{{ h.createdAt?.toDate() | date:'dd/MM/yyyy, HH:mm' }}</small></div><button class="history-open" (click)="open(h)" aria-label="Ver análise">Ver</button><button class="history-delete" (click)="pendingDelete.set(h.id!)" aria-label="Apagar análise">Apagar</button></article>
+            } @empty { <div class="empty-state large"><h3>Nenhuma análise por aqui</h3><p>As frutas que você fotografar aparecerão nesta lista.</p><button (click)="tab.set('inicio')">Analisar uma fruta</button></div> }
+          </div>
+          @if (msg()) { <p class="status-message" role="status">{{ msg() }}</p> }
+        }
+        @if (tab() === 'perfil') {
+          <section class="page-intro"><h2>Seu perfil</h2><p>Gerencie suas informações e preferências.</p></section>
+          <section class="profile-card"><div class="profile-avatar"><span class="initial">{{ name().charAt(0).toUpperCase() }}</span></div><h2>{{ name() }}</h2><p>{{ email }}</p></section>
+          <section class="profile-form"><label for="profile-name">Nome de exibição</label><input id="profile-name" type="text" [value]="profileName()" (input)="profileName.set($any($event.target).value)" placeholder="Como podemos chamar você?"><label>E-mail</label><div class="readonly-field">{{ email }}</div><ion-button expand="block" class="save-button" (click)="saveProfile()">Salvar alterações</ion-button></section>
+          <section class="profile-actions"><button (click)="go('/alterar-senha')">Alterar senha</button><button (click)="go('/configuracoes')">Configurações</button><button (click)="logout()">Sair da conta</button><button class="danger-action" (click)="deleteAccount()">Excluir minha conta</button></section>
+          <p class="status-message" role="status">{{ msg() }}</p>
+          <p class="profile-footnote">Mango. Informação para escolhas mais conscientes.</p>
+        }
+      }
+    </main>
+    @if (view() === 'home') {
+      <nav class="bottom-nav" aria-label="Navegação principal">
+        <button [class.active]="tab() === 'inicio'" (click)="go('/home')"><small>Início</small></button>
+        <button [class.active]="tab() === 'historico'" (click)="go('/historico')"><small>Histórico</small></button>
+        <button [class.active]="tab() === 'perfil'" (click)="go('/perfil')"><small>Perfil</small></button>
+      </nav>
+    }
+  </div>
+  @if (pendingDelete(); as id) {
+    <div class="confirm-backdrop" (click)="pendingDelete.set(null)">
+      <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" (click)="$event.stopPropagation()" (keydown.escape)="pendingDelete.set(null)">
+        <h2 id="confirm-title">Tem certeza?</h2>
+        <p>Essa análise será apagada do histórico e não dá para desfazer.</p>
+        <button class="keep" autofocus (click)="pendingDelete.set(null)">Cancelar</button>
+        <button class="erase" (click)="confirmRemove(id)">Sim, apagar</button>
+      </div>
+    </div>
+  }
+</ion-content>

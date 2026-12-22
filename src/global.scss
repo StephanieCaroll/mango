@@ -1,0 +1,23 @@
+@import "@ionic/angular/css/core.css";
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+@import "@ionic/angular/css/display.css";
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #f6f8f1; color: #14261c; }
+body { font-family: Figtree, system-ui, sans-serif; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", Figtree, sans-serif; letter-spacing: -.02em; }
+button:focus-visible, input:focus-visible { outline: 3px solid #e83f6f; outline-offset: 2px; }
+ion-content { --overflow: auto; }
+ion-content::part(scroll) { scrollbar-width: none; }
+ion-content::part(scroll)::-webkit-scrollbar { display: none; width: 0; height: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+:root { --ion-color-primary: #14452f; --ion-color-primary-rgb: 20,69,47; --ion-color-primary-contrast: #fff; --ion-color-primary-shade: #0f3524; --ion-color-primary-tint: #2c5944; --ion-background-color: #f6f8f1; --ion-text-color: #14261c; --ion-font-family: Figtree, system-ui, sans-serif; }
+ion-button { text-transform: none; letter-spacing: 0; font-weight: 700; --border-radius: 999px; --box-shadow: none; min-height: 52px; }

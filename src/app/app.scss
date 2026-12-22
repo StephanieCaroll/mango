@@ -1,0 +1,13 @@
+:root {
+  --ion-color-primary: #ffad25;
+  --ion-color-primary-rgb: 255,173,37;
+  --ion-color-primary-contrast: #24211b;
+  --ion-color-primary-contrast-rgb: 36,33,27;
+  --ion-color-primary-shade: #e09720;
+  --ion-color-primary-tint: #ffb83e;
+  --ion-background-color: #faf9f6;
+  --ion-text-color: #202020;
+}
+html, body, ion-app { background: #faf9f6; }
+.logo { width: 130px; }
+ion-button { --border-radius: 14px; }
