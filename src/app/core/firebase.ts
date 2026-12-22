@@ -9,7 +9,7 @@ import { environment } from '../../environments/environment';
 const app = initializeApp(environment.firebase);
 
 // Chave de site do reCAPTCHA Enterprise (é pública).
-const RECAPTCHA_SITE_KEY = '6Lc7pE0uAAAAADxcZce6imqY69mnEeH15y9xM6lI';
+const RECAPTCHA_SITE_KEY = '6Lc7pE0uAAAAAIxupt2IFiltlJRYcsQhxZTPjhta';
 if (!Capacitor.isNativePlatform() && location.hostname === 'localhost') {
   (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN: string | boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
     environment.appCheckDebugToken || true;
